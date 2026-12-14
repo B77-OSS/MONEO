@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MONEO">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>MONEO · 个人记账</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="brand">MONEO<span>.</span></div><div class="eyebrow">PERSONAL FINANCE</div></div>
+      <button class="icon-button" id="settingsShortcut" aria-label="设置">⚙</button>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="balance-card">
+          <div class="card-top"><span>本期可用结余</span><span class="period-pill" id="periodLabel">本期</span></div>
+          <div class="balance" id="balanceValue">¥0.00</div>
+          <div class="balance-foot">
+            <div><span>收入</span><strong class="income" id="incomeValue">+¥0.00</strong></div>
+            <div><span>支出</span><strong class="expense" id="expenseValue">−¥0.00</strong></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><h2>快捷记账</h2><span class="muted" id="todayLabel"></span></div>
+        <div class="quick-actions">
+          <button class="quick income-action" data-open-add="收入"><span class="action-icon">＋</span><span>记收入</span></button>
+          <button class="quick expense-action" data-open-add="支出"><span class="action-icon">－</span><span>记支出</span></button>
+        </div>
+
+        <div class="section-heading"><h2>本期概览</h2><button class="text-button" data-go="bills">全部账单 →</button></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>本期收入</span><strong id="homeIncome">¥0.00</strong></div>
+          <div class="stat-card"><span>本期支出</span><strong id="homeExpense">¥0.00</strong></div>
+          <div class="stat-card"><span>记账笔数</span><strong id="homeCount">0</strong></div>
+          <div class="stat-card"><span>日均支出</span><strong id="dailyAverage">¥0.00</strong></div>
+        </div>
+
+        <div class="section-heading"><h2>最近记录</h2><button class="text-button" data-go="bills">查看全部 →</button></div>
+        <div class="list-card" id="recentList"><div class="empty-state">还没有记录，记下第一笔吧。</div></div>
+      </section>
+
+      <section class="page" id="page-bills">
+        <div class="page-title-row"><div><div class="eyebrow">TRANSACTIONS</div><h1>账单</h1></div><button class="primary-small" id="addFromBills">＋ 记一笔</button></div>
+        <div class="filter-row">
+          <select id="billPeriodFilter" aria-label="账单周期"><option value="current">当前周期</option><option value="all">全部记录</option></select>
+          <select id="billTypeFilter" aria-label="账单类型"><option value="all">全部类型</option><option value="支出">支出</option><option value="收入">收入</option></select>
+        </div>
+        <div class="list-card" id="allList"><div class="empty-state">暂无账单</div></div>
+      </section>
+
+      <section class="page" id="page-assets">
+        <div class="eyebrow">MY FINANCES</div><h1>资产</h1>
+        <div class="asset-card"><span>累计存款</span><strong id="savingDisplay">¥0.00</strong><button class="outline-button" id="editSavings">调整存款</button></div>
+        <div class="asset-card debt-card"><span>剩余负债</span><strong id="debtDisplay">¥0.00</strong><button class="outline-button" id="editDebt">调整负债</button></div>
+        <p class="helper">存款和负债独立记录，不会自动混入日常收支。还款或存钱时，可按你的记账习惯单独登记。</p>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="eyebrow">PREFERENCES</div><h1>设置</h1>
+        <div class="settings-card">
+          <h3>记账周期</h3>
+          <p>设置每月工资到账日，系统会按该日期切分账期。</p>
+          <label class="field-label" for="startDay">每月几号作为周期起点</label>
+          <select id="startDay"></select>
+          <div class="hint" id="cycleHint">例如：每月15日至次月14日</div>
+        </div>
+        <div class="settings-card">
+          <h3>主页主题</h3>
+          <p>这里只调整应用内部页面，不影响 iPhone 桌面图标。</p>
+          <div class="theme-options" id="themeOptions">
+            <button class="theme-choice selected" data-theme="mist"><span class="swatch mist"></span><b>雾白灰</b><small>灰白主色 · 黑色辅色</small></button>
+            <button class="theme-choice" data-theme="paper"><span class="swatch paper"></span><b>暖白纸感</b><small>米白 · 炭黑</small></button>
+            <button class="theme-choice" data-theme="night"><span class="swatch night"></span><b>夜间深色</b><small>深灰 · 柔白</small></button>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>数据管理</h3>
+          <p>账单保存在当前设备浏览器本地。建议定期导出备份。</p>
+          <div class="button-row"><button class="outline-button" id="exportData">导出备份</button><label class="outline-button file-label">导入备份<input type="file" id="importData" accept="application/json"></label></div>
+          <button class="danger-text" id="clearData">清空所有账单数据</button>
+        </div>
+        <div class="version-note">MONEO · Made for your own rhythm</div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home"><span>⌂</span><small>首页</small></button>
+      <button class="tab" data-tab="bills"><span>▤</span><small>账单</small></button>
+      <button class="tab add-tab" id="tabAdd"><span>＋</span><small>记账</small></button>
+      <button class="tab" data-tab="assets"><span>◫</span><small>资产</small></button>
+      <button class="tab" data-tab="settings"><span>☷</span><small>设置</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="entryModal" hidden>
+    <form class="modal" id="entryForm">
+      <div class="modal-head"><h2>记一笔</h2><button type="button" class="close-button" data-close>×</button></div>
+      <div class="segmented"><button type="button" class="selected" data-kind="支出">支出</button><button type="button" data-kind="收入">收入</button></div>
+      <label class="field-label" for="entryAmount">金额</label>
+      <div class="amount-input"><span>¥</span><input id="entryAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+      <label class="field-label" for="entryCategory">分类</label><select id="entryCategory"></select>
+      <label class="field-label" for="entryDate">日期</label><input id="entryDate" type="date" required>
+      <label class="field-label" for="entryNote">备注（选填）</label><input id="entryNote" type="text" maxlength="50" placeholder="例如：午餐、工资">
+      <button class="submit-button" type="submit">保存记录</button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

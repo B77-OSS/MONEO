@@ -1,0 +1,20 @@
+{
+  "name": "MONEO 个人记账",
+  "short_name": "MONEO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f2f0",
+  "theme_color": "#f1f2f0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
