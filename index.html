@@ -44,6 +44,12 @@
           <div class="stat-card"><span>日均支出</span><strong id="dailyAverage">¥0.00</strong></div>
         </div>
 
+        <div class="section-heading"><h2>本期预算</h2><span class="muted" id="budgetPercent">未设置</span></div>
+        <div class="settings-card budget-card">
+          <div class="budget-numbers"><strong id="budgetSpent">¥0.00</strong><span id="budgetTotal">预算未设置</span></div>
+          <div class="budget-track"><div id="budgetProgress"></div></div>
+          <div class="budget-foot"><span id="budgetRemaining">设置预算，开始管理支出</span><span id="budgetStatus"></span></div>
+        </div>
         <div class="section-heading"><h2>最近记录</h2><button class="text-button" data-go="bills">查看全部 →</button></div>
         <div class="list-card" id="recentList"><div class="empty-state">还没有记录，记下第一笔吧。</div></div>
       </section>
@@ -67,11 +73,21 @@
       <section class="page" id="page-settings">
         <div class="eyebrow">PREFERENCES</div><h1>设置</h1>
         <div class="settings-card">
-          <h3>记账周期</h3>
-          <p>设置每月工资到账日，系统会按该日期切分账期。</p>
-          <label class="field-label" for="startDay">每月几号作为周期起点</label>
-          <select id="startDay"></select>
-          <div class="hint" id="cycleHint">例如：每月15日至次月14日</div>
+          <h3>自定义记账周期</h3>
+          <p>每期开始和结束日期由你手动设置。结束后，再自行设置下一期。</p>
+          <label class="field-label" for="cycleStart">周期开始日期</label>
+          <input id="cycleStart" type="date">
+          <label class="field-label" for="cycleEnd">周期结束日期</label>
+          <input id="cycleEnd" type="date">
+          <button class="outline-button" id="saveCycle" style="margin-top:12px">保存周期</button>
+          <div class="hint" id="cycleHint">当前周期</div>
+        </div>
+        <div class="settings-card">
+          <h3>本期支出预算</h3>
+          <p>预算按当前自定义周期统计，仅计算支出。</p>
+          <label class="field-label" for="budgetAmount">预算金额（元）</label>
+          <input id="budgetAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 3000">
+          <button class="outline-button" id="saveBudget" style="margin-top:12px">保存预算</button>
         </div>
         <div class="settings-card">
           <h3>主页主题</h3>
@@ -107,7 +123,8 @@
       <div class="segmented"><button type="button" class="selected" data-kind="支出">支出</button><button type="button" data-kind="收入">收入</button></div>
       <label class="field-label" for="entryAmount">金额</label>
       <div class="amount-input"><span>¥</span><input id="entryAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
-      <label class="field-label" for="entryCategory">分类</label><select id="entryCategory"></select>
+      <div class="category-head"><label class="field-label">选择分类</label><span class="category-hint">点击标签即可选择</span></div>
+      <div class="category-grid" id="entryCategories"></div>
       <label class="field-label" for="entryDate">日期</label><input id="entryDate" type="date" required>
       <label class="field-label" for="entryNote">备注（选填）</label><input id="entryNote" type="text" maxlength="50" placeholder="例如：午餐、工资">
       <button class="submit-button" type="submit">保存记录</button>
